@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weed Classifier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+          colors: {
+            border: "hsl(var(--border))",
+            input: "hsl(var(--input))",
+            ring: "hsl(var(--ring))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            secondary: {
+              DEFAULT: "hsl(var(--secondary))",
+              foreground: "hsl(var(--secondary-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            destructive: {
+              DEFAULT: "hsl(var(--destructive))",
+              foreground: "hsl(var(--destructive-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+          },
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-background text-foreground antialiased transition-colors duration-300">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-lg">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+          <svg class="h-5 w-5 text-primary-foreground" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 8.25 4.573 7.5 7.5 0 0 0 12 3Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+        </div>
+        <h1 class="text-lg font-semibold tracking-tight">Weed Classifier</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="/history"
+          class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <svg class="mr-1.5 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          History
+        </a>
+        <button
+          id="theme-toggle"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label="Toggle theme"
+        >
+        <svg id="icon-sun" class="h-[1.2rem] w-[1.2rem] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg id="icon-moon" class="h-[1.2rem] w-[1.2rem]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- Hero -->
+    <section class="mb-10 text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl text-foreground" style="text-shadow: 0 0 10px hsl(var(--background)), 0 0 20px hsl(var(--background)), 0 0 30px hsl(var(--background));">Identify Weed Species</h2>
+      <p class="mx-auto mt-3 max-w-xl text-foreground font-semibold" style="text-shadow: 0 0 8px hsl(var(--background)), 0 0 16px hsl(var(--background));">
+        Upload a photo of a weed and get an instant classification with confidence scores and detailed species information.
+      </p>
+    </section>
+
+    <!-- Upload Card -->
+    <section class="mx-auto max-w-2xl">
+      <div class="rounded-xl border border-border bg-card shadow-sm">
+        <div class="p-6">
+          <div
+            id="drop-zone"
+            class="group relative flex min-h-[220px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted/40 transition-colors hover:border-primary/50 hover:bg-muted/70"
+          >
+            <input id="file-input" type="file" accept="image/*" class="absolute inset-0 cursor-pointer opacity-0" />
+            <div id="upload-placeholder" class="flex flex-col items-center gap-3 px-4 text-center">
+              <div class="rounded-full bg-muted p-3">
+                <svg class="h-8 w-8 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium">Drag &amp; drop an image here</p>
+                <p class="mt-1 text-xs text-muted-foreground">or click to browse &middot; JPG, PNG, WebP up to 25 MB</p>
+              </div>
+            </div>
+            <div id="preview-container" class="hidden w-full px-4">
+              <img id="preview-img" class="mx-auto max-h-[260px] rounded-md object-contain" alt="Preview" />
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 border-t border-border px-6 py-4">
+          <button
+            id="btn-classify"
+            disabled
+            class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+          >
+            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            Classify
+          </button>
+          <button
+            id="btn-reset"
+            class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+          >
+            Reset
+          </button>
+          <div id="spinner" class="ml-auto hidden">
+            <svg class="h-5 w-5 animate-spin text-primary" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="mx-auto mt-4 hidden max-w-2xl rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"></div>
+
+    <!-- Results -->
+    <section id="results" class="mx-auto mt-8 hidden max-w-2xl space-y-5">
+
+      <!-- Not a weed card -->
+      <div id="not-weed-card" class="hidden rounded-xl border border-yellow-500/30 bg-yellow-500/5 shadow-sm">
+        <div class="flex flex-col items-center gap-3 p-8 text-center">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-500/10">
+            <svg class="h-7 w-7 text-yellow-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-lg font-semibold text-yellow-600 dark:text-yellow-400">এটি আগাছা নয়</p>
+            <p class="mt-1 text-sm text-muted-foreground">আপলোড করা ছবিটি কোনো পরিচিত আগাছা প্রজাতির সাথে মেলেনি। অনুগ্রহ করে একটি আগাছার ছবি দিয়ে আবার চেষ্টা করুন।</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction Card -->
+      <div id="weed-result-card" class="hidden rounded-xl border border-border bg-card shadow-sm">
+        <div class="flex items-center gap-2 border-b border-border px-6 py-4">
+          <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          <h3 class="text-base font-semibold">Classification Result</h3>
+        </div>
+        <div class="p-6">
+          <div class="flex flex-col items-center gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+            <span id="result-class" class="text-2xl font-bold capitalize"></span>
+            <span id="result-confidence" class="rounded-full bg-primary/10 px-3 py-0.5 text-sm font-medium text-primary"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Show Description Button -->
+      <div id="desc-btn-wrap" class="hidden flex items-center gap-3">
+        <button
+          id="btn-description"
+          class="inline-flex h-10 items-center justify-center rounded-md border border-border bg-card px-5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+          বিবরণ দেখুন
+        </button>
+        <div id="desc-spinner" class="hidden">
+          <svg class="h-5 w-5 animate-spin text-primary" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- AI Description Card -->
+      <div id="ai-info-card" class="hidden rounded-xl border border-border bg-card shadow-sm">
+        <div class="flex items-center gap-2 border-b border-border px-6 py-4">
+          <svg class="h-5 w-5 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+          <h3 class="text-base font-semibold">প্রজাতির বিবরণ</h3>
+        </div>
+        <div id="ai-info-body" class="prose prose-sm dark:prose-invert max-w-none p-6 text-sm leading-relaxed text-card-foreground"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border/40 py-6 text-center text-xs text-muted-foreground">
+    <p>Weed Classification &middot; Upload &middot; Classify &middot; Learn</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

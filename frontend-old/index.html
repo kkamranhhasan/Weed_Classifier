@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HL-MMAT Weed Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="server-banner" id="serverBanner" role="alert" hidden>
+      <strong>Backend not reachable.</strong>
+      Start the server from the project folder:
+      <code>cd backend &amp;&amp; python app.py</code>
+      then open <code>http://127.0.0.1:5000</code>
+      — do not open this HTML file directly from disk.
+    </div>
+    <div class="file-banner" id="fileBanner" role="alert" hidden>
+      <strong>Open this app through the Flask server,</strong> not as a saved file. Run
+      <code>cd backend &amp;&amp; python app.py</code> and visit <code>http://127.0.0.1:5000</code>
+    </div>
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Weed Classifier</h1>
+            <p class="tagline">HL-MMAT · 10-class vision model + Gemini insights</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel upload-panel" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-content">
+          <div class="drop-icon-wrap">
+            <svg class="drop-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M14 32V18C14 14.6863 16.6863 12 20 12H28C31.3137 12 34 14.6863 34 18V32"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <path d="M24 22V38M24 22L18 28M24 22L30 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="drop-title">Drop an image here or <button type="button" class="link-btn" id="browseBtn">browse</button></p>
+          <p class="drop-hint">PNG, JPG, WebP · max ~10MB recommended</p>
+        </div>
+        <div class="drop-shine" aria-hidden="true"></div>
+      </section>
+
+      <section class="panel preview-panel" id="previewSection" hidden>
+        <div class="preview-header">
+          <h2>Uploaded image</h2>
+          <span class="badge" id="savedBadge">Saved on server</span>
+        </div>
+        <div class="preview-body">
+          <div class="thumb-wrap">
+            <img id="previewImg" alt="Uploaded weed photo preview" />
+            <div class="thumb-frame" aria-hidden="true"></div>
+          </div>
+          <div class="preview-actions">
+            <button type="button" class="btn primary" id="classifyBtn">
+              <span class="btn-label">Classify</span>
+              <span class="btn-shimmer" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" id="resultsSection" hidden>
+        <h2>Results</h2>
+        <div class="result-main" id="resultMain"></div>
+        <div class="gemini-block" id="geminiBlock">
+          <h3>
+            <span class="gemini-icon" aria-hidden="true">✦</span>
+            About this species
+          </h3>
+          <div class="gemini-body" id="geminiBody"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p id="modelFooterLine">
+        Model: <code>best_hlmmat.pth</code> · Inference: 224×224, ImageNet normalization
+      </p>
+      <p class="footer-hint" id="modelFooterHint" hidden></p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="loading-overlay" id="loadingOverlay" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">Working…</p>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
